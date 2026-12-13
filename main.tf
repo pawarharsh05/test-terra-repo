@@ -8,11 +8,11 @@ resource "aws_security_group" "ec2_sg" {
   description = "Allow SSH access"
 
   ingress {
-    description = "SSH Access"
+    description = "SSH from trusted administrator CIDR"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.ssh_cidr]
   }
 
   egress {
