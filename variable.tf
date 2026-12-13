@@ -12,3 +12,8 @@ variable "ami_id" {
   default     = "ami-0c668f0b536d0d0af" # Amazon Linux 2 in ap-south-1
 
 }
+
+variable "ssh_cidr" {
+  description = "Trusted public IPv4 CIDR allowed to connect to the EC2 instance over SSH (prefer your public IP /32)."
+  type        = string
+}
